@@ -1,0 +1,29 @@
+---
+import FormOrcamento from '../../components/comum/FormOrcamento.astro';
+import Mapa from '../../components/comum/Mapa.astro';
+import { site, whatsapp } from '../../data/site';
+import Layout from '../../layouts/VersaoA.astro';
+---
+
+<Layout titulo="Reservas" descricao="Peça seu orçamento e reserve sua estadia na Toca do Ceará, em Regência, pelo WhatsApp ou telefone.">
+	<div class="titulo-pagina"><h1>Reservas</h1><p>Recomendamos reservar com antecedência para garantir disponibilidade.</p></div>
+	<div class="corpo">
+		<section><h2>Orçamento rápido</h2><FormOrcamento /></section>
+		<aside>
+			<h2>Fale conosco</h2>
+			<p><a href={whatsapp} target="_blank" rel="noopener">WhatsApp {site.telefone}</a></p>
+			<p><a href={site.telefoneLink}>Ligar para {site.telefone}</a></p>
+			<p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+			<p>{site.endereco}</p>
+		</aside>
+	</div>
+	<Mapa />
+</Layout>
+
+<style>
+	.corpo { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2.5rem, 7vw, 7rem); padding: 0 var(--lado) var(--respiro); align-items: start; }
+	h2 { font-size: 2rem; margin-bottom: 2rem; }
+	aside { background: var(--areia); padding: clamp(1.5rem, 3vw, 2.5rem); display: grid; gap: 1rem; overflow-wrap: anywhere; }
+	aside h2 { margin-bottom: 0.5rem; }
+	@media (max-width: 860px) { .corpo { grid-template-columns: 1fr; } }
+</style>

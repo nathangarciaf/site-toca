@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { fotos } from '../../data/fotos';
+import { quemSomos, whatsapp } from '../../data/site';
+import Layout from '../../layouts/VersaoA.astro';
+---
+
+<Layout titulo="Quem Somos" descricao="Desde 2013, a Toca do Ceará oferece hospedagem aconchegante em Regência, Linhares, com café da manhã, lazer e contato com a natureza.">
+	<div class="titulo-pagina"><h1>Quem Somos</h1></div>
+	<Image class="larga" src={fotos.aerea.src} alt={fotos.aerea.alt} widths={[640, 1000, 1600]} sizes="100vw" loading="eager" />
+	<section class="faixa historia">
+		<p class="abre">{quemSomos[0]}</p>
+		<Image src={fotos.surf4.src} alt={fotos.surf4.alt} widths={[480, 777]} sizes="(max-width: 860px) 100vw, 48vw" />
+		<div>
+			{quemSomos.slice(1).map((p) => <p>{p}</p>)}
+			<h2>Venha viver essa experiência!</h2>
+			<a class="botao" href={whatsapp} target="_blank" rel="noopener">Entrar em contato</a>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.larga { display: block; width: 100%; height: clamp(300px, 48vw, 680px); object-fit: cover; }
+	.historia { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+	.abre { grid-column: 1 / -1; font: 400 clamp(1.5rem, 2.8vw, 2.4rem)/1.35 var(--titulo); max-width: 60rem; }
+	.historia img { width: 100%; height: auto; display: block; }
+	.historia div { display: grid; gap: 1.4rem; justify-items: start; color: var(--tinta-suave); }
+	.historia h2 { color: var(--tinta); font-size: 2rem; margin-top: 1rem; }
+	@media (max-width: 860px) { .historia { grid-template-columns: 1fr; } }
+</style>

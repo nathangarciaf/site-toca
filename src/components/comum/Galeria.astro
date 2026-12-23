@@ -1,0 +1,86 @@
+---
+// Mural único com todas as fotos. Clique para ampliar; setas para navegar.
+import { getImage, Image } from 'astro:assets';
+import { todasAsFotos } from '../../data/fotos';
+const itens = await Promise.all(
+	todasAsFotos.map(async (f) => ({
+		...f,
+		grande: await getImage({ src: f.src, width: Math.min(f.src.width, 1600), quality: 82 }),
+	})),
+);
+---
+
+<ul class="mural" role="list">
+	{
+		itens.map((f, i) => (
+			<li>
+				<a href={f.grande.src} data-foto data-legenda={f.legenda ?? ''} aria-label={`Ampliar foto: ${f.alt}`}>
+					<Image src={f.src} alt={f.alt} widths={[300, 450, 700]} sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 400px" loading={i < 6 ? 'eager' : 'lazy'} />
+				</a>
+				{f.legenda && <p>{f.legenda}</p>}
+			</li>
+		))
+	}
+</ul>
+<dialog class="ampliada" aria-label="Foto ampliada">
+	<img alt="" />
+	<p data-legenda-ampliada></p>
+	<div class="controles">
+		<button type="button" data-anterior>Anterior</button>
+		<span data-posicao></span>
+		<button type="button" data-proxima>Próxima</button>
+		<button type="button" data-fechar>Fechar</button>
+	</div>
+</dialog>
+
+<style>
+	.mural { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: var(--vao, 1rem); }
+	.mural li { break-inside: avoid; margin-bottom: var(--vao, 1rem); }
+	.mural a { display: block; overflow: hidden; }
+	.mural img { display: block; width: 100%; height: auto; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+	.mural a:hover img { transform: scale(1.03); }
+	.mural p { margin: 0.5rem 0 0.75rem; font-size: 0.95rem; }
+	@media (max-width: 640px) { .mural { columns: 2; } }
+	.ampliada { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; margin: 0; padding: 1rem; background: rgb(17 12 30 / 0.96); color: #fff; }
+	.ampliada[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; justify-items: center; gap: 0.75rem; }
+	.ampliada img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; align-self: center; }
+	.ampliada p { margin: 0; min-height: 1.5em; text-align: center; }
+	.controles { display: flex; align-items: center; gap: 0.5rem; font-variant-numeric: tabular-nums; }
+	.controles button { font: inherit; color: inherit; background: none; border: 1px solid rgb(255 255 255 / 0.45); padding: 0.6rem 0.9rem; min-height: 44px; cursor: pointer; }
+	.controles button:hover { background: #fff; color: #171126; }
+	.controles button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+	.controles span { min-width: 4.2rem; text-align: center; }
+</style>
+
+<script>
+	const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-foto]')];
+	const caixa = document.querySelector<HTMLDialogElement>('.ampliada')!;
+	const img = caixa.querySelector('img')!;
+	const legenda = caixa.querySelector<HTMLElement>('[data-legenda-ampliada]')!;
+	const posicao = caixa.querySelector<HTMLElement>('[data-posicao]')!;
+	let atual = 0;
+	const mostrar = (i: number) => {
+		atual = (i + links.length) % links.length;
+		img.src = links[atual].href;
+		img.alt = links[atual].querySelector('img')!.alt;
+		legenda.textContent = links[atual].dataset.legenda ?? '';
+		posicao.textContent = `${atual + 1} / ${links.length}`;
+	};
+	links.forEach((a, i) =>
+		a.addEventListener('click', (e) => {
+			if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+			e.preventDefault();
+			mostrar(i);
+			caixa.showModal();
+		}),
+	);
+	caixa.querySelector('[data-anterior]')!.addEventListener('click', () => mostrar(atual - 1));
+	caixa.querySelector('[data-proxima]')!.addEventListener('click', () => mostrar(atual + 1));
+	caixa.querySelector('[data-fechar]')!.addEventListener('click', () => caixa.close());
+	caixa.addEventListener('click', (e) => e.target === caixa && caixa.close());
+	caixa.addEventListener('keydown', (e) => {
+		if (e.key === 'ArrowLeft') mostrar(atual - 1);
+		if (e.key === 'ArrowRight') mostrar(atual + 1);
+	});
+	caixa.addEventListener('close', () => links[atual].focus());
+</script>

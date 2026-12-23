@@ -1,35 +1,29 @@
 // @ts-check
-
-import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 
-// https://astro.build/config
+const provider = fontProviders.google();
+/** @type {[string, ...string[]]} */
+const subsets = ['latin'];
+
+// No GitHub Actions, o endereço sai do nome do repositório:
+// usuario/site-toca vira https://usuario.github.io/site-toca/
+// Fora dele (ambiente local ou domínio próprio), o site fica na raiz.
+const [dono, repositorio] = (process.env.GITHUB_REPOSITORY ?? '').toLowerCase().split('/');
+const noGitHubPages = Boolean(dono && repositorio);
+const naRaiz = !noGitHubPages || repositorio === `${dono}.github.io`;
+
 export default defineConfig({
-	site: 'https://example.com',
-	integrations: [mdx(), sitemap()],
+	site: noGitHubPages ? `https://${dono}.github.io` : 'https://www.tocadoceara.com.br',
+	base: naRaiz ? '/' : `/${process.env.GITHUB_REPOSITORY?.split('/')[1]}`,
+	integrations: [sitemap()],
+	devToolbar: { enabled: false },
 	fonts: [
-		{
-			provider: fontProviders.local(),
-			name: 'Atkinson',
-			cssVariable: '--font-atkinson',
-			fallbacks: ['sans-serif'],
-			options: {
-				variants: [
-					{
-						src: ['./src/assets/fonts/atkinson-regular.woff'],
-						weight: 400,
-						style: 'normal',
-						display: 'swap',
-					},
-					{
-						src: ['./src/assets/fonts/atkinson-bold.woff'],
-						weight: 700,
-						style: 'normal',
-						display: 'swap',
-					},
-				],
-			},
-		},
+		// Versão A
+		{ provider, subsets, name: 'Marcellus', cssVariable: '--fonte-marcellus', weights: [400], styles: ['normal'], fallbacks: ['serif'] },
+		{ provider, subsets, name: 'Albert Sans', cssVariable: '--fonte-albert', weights: ['400 600'], styles: ['normal'], fallbacks: ['sans-serif'] },
+		// Versão B
+		{ provider, subsets, name: 'Londrina Solid', cssVariable: '--fonte-londrina', weights: [400, 900], styles: ['normal'], fallbacks: ['sans-serif'] },
+		{ provider, subsets, name: 'Figtree', cssVariable: '--fonte-figtree', weights: ['400 700'], styles: ['normal'], fallbacks: ['sans-serif'] },
 	],
 });

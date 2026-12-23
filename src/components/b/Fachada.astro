@@ -1,0 +1,63 @@
+---
+// A fachada da pousada: dois andares de portas coloridas.
+// Cada porta abre e mostra um serviço.
+import { servicos } from '../../data/site';
+const cores = ['coral', 'amarelo', 'verde', 'azul', 'amarelo', 'verde', 'coral', 'azul', 'amarelo', 'coral'];
+const andares = [servicos.slice(0, 5), servicos.slice(5, 10)];
+---
+
+<div class="predio">
+	<div class="telhado" aria-hidden="true"></div>
+	{andares.map((andar, a) => (
+		<div class="andar">
+			<ul role="list">
+				{andar.map((s, i) => (
+					<li class={cores[a * 5 + i]}>
+						<h3>{s.curto}</h3>
+						<div class="vao">
+							<p>{s.texto}</p>
+							<button type="button" data-porta aria-pressed="false" aria-label={`Abrir a porta: ${s.curto}`}><span></span></button>
+						</div>
+					</li>
+				))}
+			</ul>
+			<div class="varanda" aria-hidden="true"></div>
+		</div>
+	))}
+</div>
+
+<style>
+	.telhado { height: 30px; background: repeating-linear-gradient(90deg, #fff 0 14px, #d8d0ca 14px 17px); border-bottom: 5px solid var(--tinta); margin: 0 calc(var(--lado) * -0.4); }
+	ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+	li { padding: 1.4rem clamp(0.7rem, 1.4vw, 1.5rem) 0; display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; }
+	h3 { font-size: clamp(1.55rem, 2.2vw, 2.2rem); }
+	.vao { position: relative; min-height: 300px; background: #fff6dc; color: var(--tinta); perspective: 2000px; border: 5px solid var(--tinta); border-bottom: 0; }
+	p { padding: 1rem 0.9rem 3.2rem; font-size: 1rem; line-height: 1.45; font-weight: 500; text-wrap: wrap; }
+	button { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; transform-style: preserve-3d; }
+	/* A folha da porta */
+	span { position: absolute; inset: 0; transform-origin: left center; transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.3, 1); background:
+		radial-gradient(circle at calc(100% - 18px) 54%, #e9c46a 0 6px, transparent 7px),
+		linear-gradient(#4a3733, #4a3733) 50% 24px / calc(100% - 56px) 34% no-repeat,
+		linear-gradient(#4a3733, #4a3733) 50% calc(100% - 24px) / calc(100% - 56px) 38% no-repeat,
+		#30211f; }
+	button[aria-pressed='true'] span { transform: rotateY(-97deg); }
+	button:focus-visible { outline: 4px solid #fff; outline-offset: -9px; }
+	@media (hover: hover) { button[aria-pressed='false']:hover span { transform: rotateY(-22deg); } }
+	.varanda { position: relative; margin-top: -34px; }
+	.andar + .andar { border-top: 26px solid var(--parede); }
+	@media (max-width: 900px) {
+		ul { grid-template-columns: 1fr 1fr; }
+		li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+		.vao { min-height: 260px; }
+		li:last-child:nth-child(odd) .vao { min-height: 170px; }
+	}
+	@media (max-width: 420px) { p { font-size: 0.95rem; padding: 0.7rem 0.6rem 3rem; line-height: 1.38; } }
+</style>
+
+<script>
+	for (const porta of document.querySelectorAll<HTMLButtonElement>('[data-porta]')) {
+		porta.addEventListener('click', () =>
+			porta.setAttribute('aria-pressed', String(porta.getAttribute('aria-pressed') !== 'true')),
+		);
+	}
+</script>

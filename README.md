@@ -1,63 +1,40 @@
-# Astro Starter Kit: Blog
+# Toca do Ceará
 
-```sh
-npm create astro@latest -- --template blog
-```
+Site da pousada Toca do Ceará (Regência, Linhares – ES), feito em Astro.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Há duas versões de design, com o mesmo conteúdo, publicadas juntas:
 
-Features:
+- `/a/`: Horizonte (hotel boutique)
+- `/b/`: Fachada (surfhouse colorida)
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+## Onde mexer
 
-## 🚀 Project Structure
+- Textos, contatos, nota do Booking, serviços e perguntas: `src/data/site.ts`
+- Fotos e legendas: `src/data/fotos.ts` (arquivos em `src/assets/fotos/`)
+- Páginas de cada versão: `src/pages/a/` e `src/pages/b/`
+- Estilo de cada versão: `src/styles/a.css` e `src/styles/b.css`
 
-Inside of your Astro project, you'll see the following folders and files:
+`acomodacoes` e `o-que-fazer` estão vazias de propósito, à espera de conteúdo.
 
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
+## Publicar no GitHub Pages
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+1. Crie um repositório vazio no GitHub (no plano gratuito, ele precisa ser público).
+2. Envie o projeto: `git remote add origin https://github.com/USUARIO/REPOSITORIO.git` e `git push -u origin master`.
+3. Em **Settings > Pages > Source**, escolha **GitHub Actions**.
+4. Em **Actions > Publicar no GitHub Pages**, clique em **Run workflow** (só na primeira vez).
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+A cada envio, `.github/workflows/deploy.yml` publica o site em
+`https://USUARIO.github.io/REPOSITORIO/`. O endereço se ajusta sozinho ao nome do repositório.
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+Para usar domínio próprio, troque `site` e `base` em `astro.config.mjs` pelo domínio e por `/`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Se um dia ficar só uma versão
 
-## 🧞 Commands
+1. Mover as páginas da versão escolhida para `src/pages/` e ajustar `rota()` em `src/data/site.ts`.
+2. Apagar a outra versão (páginas, layout, estilo, componentes) e a página de escolha.
+3. Retirar o `noindex` de `src/components/comum/Cabeca.astro`.
 
-All commands are run from the root of the project, from a terminal:
+## Comandos
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+- `npm run dev`: ambiente local
+- `npm run build`: gera o site em `dist/`

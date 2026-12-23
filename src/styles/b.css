@@ -1,0 +1,120 @@
+/* Versão B, "Fachada": as cores pintadas nas varandas da pousada. */
+:root {
+	--tinta: #1b1230;
+	--coral: #ec7078;
+	--amarelo: #f8d022;
+	--verde: #45b56a;
+	--azul: #1766b5;
+	--violeta: #4a1fb8;
+	--parede: #ebe5e0;
+	--titulo: var(--fonte-londrina), Impact, sans-serif;
+	--texto: var(--fonte-figtree), sans-serif;
+	--lado: clamp(1.1rem, 3.5vw, 3.5rem);
+	--respiro: clamp(4rem, 8vw, 7rem);
+	--vao: 0.6rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--tinta); font: 400 1.0625rem/1.6 var(--texto); }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 900; line-height: 0.95; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(3.4rem, 11vw, 10rem); line-height: 0.86; text-transform: uppercase; }
+h2 { font-size: clamp(2.7rem, 6vw, 5.25rem); }
+h3 { font-size: 1.9rem; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+::selection { background: var(--amarelo); color: var(--tinta); }
+.pular { position: absolute; left: -999px; z-index: 30; background: #fff; padding: 0.75rem 1rem; }
+.pular:focus { left: 1rem; top: 1rem; }
+
+/* Topo */
+.topo { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 88px; padding: 0 0 0 var(--lado); background: #fff; }
+.marca img { display: block; height: 78px; width: auto; }
+.topo nav { display: flex; align-self: stretch; }
+.topo nav a { display: grid; place-items: center; padding: 0 clamp(0.75rem, 1.5vw, 1.4rem); font: 400 1.4rem/1 var(--titulo); text-decoration: none; white-space: nowrap; transition: background-color 0.2s; }
+.topo nav a:nth-child(1):hover, .topo nav a:nth-child(1)[aria-current] { background: var(--coral); }
+.topo nav a:nth-child(2):hover, .topo nav a:nth-child(2)[aria-current] { background: var(--amarelo); }
+.topo nav a:nth-child(3):hover, .topo nav a:nth-child(3)[aria-current] { background: var(--verde); }
+.topo nav a:nth-child(4):hover, .topo nav a:nth-child(4)[aria-current] { background: var(--coral); }
+.topo nav a:nth-child(5):hover, .topo nav a:nth-child(5)[aria-current] { background: var(--amarelo); }
+.topo nav a.destaque { background: var(--violeta); color: #fff; padding: 0 clamp(1.25rem, 2.5vw, 2.5rem); }
+.topo nav a.destaque:hover { background: var(--tinta); }
+.abrir-menu { display: none; font: 400 1.5rem/1 var(--titulo); color: #fff; background: var(--violeta); border: 0; align-self: stretch; padding: 0 1.4rem; cursor: pointer; }
+@media (max-width: 940px) {
+	.abrir-menu { display: block; }
+	.topo { height: 76px; }
+	.marca img { height: 68px; }
+	.topo nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; max-height: calc(100dvh - 76px); overflow: auto; }
+	.topo nav[data-aberto] { display: flex; }
+	.topo nav a { font-size: 2rem; padding: 1.15rem var(--lado); place-items: center start; }
+	.topo nav a:nth-child(1) { background: var(--coral); }
+	.topo nav a:nth-child(2) { background: var(--amarelo); }
+	.topo nav a:nth-child(3) { background: var(--verde); }
+	.topo nav a:nth-child(4) { background: var(--coral); }
+	.topo nav a:nth-child(5) { background: var(--amarelo); }
+}
+
+.botao { display: inline-block; background: var(--violeta); color: #fff; font: 400 1.5rem/1.1 var(--titulo); text-decoration: none; border: 0; border-radius: 0; padding: 0.85rem 1.6rem 0.9rem; min-height: 50px; cursor: pointer; transition: background-color 0.2s; }
+.botao:hover { background: var(--tinta); }
+.link { font: 400 1.5rem/1.2 var(--titulo); display: inline-block; padding: 0.5rem 0; }
+
+/* Guarda-corpo das varandas */
+.varanda { height: 34px; background:
+	linear-gradient(var(--tinta), var(--tinta)) top / 100% 6px no-repeat,
+	linear-gradient(var(--tinta), var(--tinta)) 0 17px / 100% 2px no-repeat,
+	linear-gradient(var(--tinta), var(--tinta)) 0 26px / 100% 2px no-repeat,
+	repeating-linear-gradient(90deg, var(--tinta) 0 5px, transparent 5px 20%); }
+
+.faixa { padding: var(--respiro) var(--lado); }
+.titulo-pagina { padding: clamp(3rem, 8vw, 7rem) var(--lado) clamp(1.75rem, 4vw, 3.5rem); }
+.titulo-pagina p { max-width: 40rem; margin-top: 1.5rem; font-size: 1.2rem; font-weight: 500; }
+.coral { background: var(--coral); } .amarelo { background: var(--amarelo); } .verde { background: var(--verde); }
+.azul { background: var(--azul); color: #fff; } .parede { background: var(--parede); }
+
+/* Formulários */
+.campo { display: grid; gap: 0.3rem; min-width: 0; }
+.campo span { font-size: 0.95rem; font-weight: 600; }
+.campo input, .campo textarea { width: 100%; min-width: 0; font: 500 1.0625rem/1.4 var(--texto); color: var(--tinta); background: #fff; border: 2px solid var(--tinta); border-radius: 0; padding: 0.6rem 0.75rem; min-height: 50px; }
+.campo input:focus, .campo textarea:focus { outline: 3px solid var(--violeta); outline-offset: 0; }
+.estadia { display: grid; grid-template-columns: 1.25fr 1.25fr 0.7fr 0.7fr auto; gap: 0.9rem; align-items: end; }
+.orcamento { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.orcamento .inteiro { grid-column: 1 / -1; }
+.envio { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+@media (max-width: 1180px) { .estadia { grid-template-columns: 1fr 1fr; } .estadia .botao { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .orcamento { grid-template-columns: 1fr; } }
+
+/* Perguntas e mapa */
+.perguntas { border-top: 3px solid var(--tinta); }
+.perguntas details { border-bottom: 3px solid var(--tinta); }
+.perguntas summary { font: 400 1.65rem/1.15 var(--titulo); padding: 1.1rem 2.5rem 1.1rem 0; cursor: pointer; list-style: none; position: relative; }
+.perguntas summary::-webkit-details-marker { display: none; }
+.perguntas summary::after { content: '+'; position: absolute; right: 0.25rem; top: 0.75rem; font-size: 2.2rem; line-height: 1; }
+.perguntas details[open] summary::after { content: '–'; }
+.perguntas p { padding: 0 2.5rem 1.4rem 0; max-width: 42rem; }
+.mapa { display: block; width: 100%; height: clamp(320px, 45vw, 500px); border: 0; background: var(--parede); }
+
+.prosa { max-width: 46rem; padding: 0 var(--lado) var(--respiro); }
+.prosa > * + * { margin-top: 1.1rem; }
+.prosa h2 { font-size: 2.8rem; margin-top: 3rem; }
+.prosa h3 { margin-top: 2.25rem; }
+.prosa ul { padding-left: 1.2rem; }
+.prosa li + li { margin-top: 0.75rem; }
+
+/* Rodapé */
+.rodape { background: var(--parede); }
+.rodape-dentro { display: grid; grid-template-columns: auto 1.5fr 1fr 1fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); padding: clamp(2.5rem, 5vw, 4.5rem) var(--lado) 2rem; align-items: start; }
+.placa { background: #fff; padding: 1rem; line-height: 0; }
+.rodape address { font-style: normal; display: grid; gap: 0.6rem; max-width: 24rem; }
+.rodape .grande { font: 900 clamp(2.2rem, 3.6vw, 3.2rem)/1 var(--titulo); }
+.rodape a { text-decoration: none; }
+.rodape a:hover { text-decoration: underline; }
+.rodape nav { display: grid; }
+.rodape nav a { padding: 0.35rem 0; font-weight: 500; }
+.direitos { padding: 0 var(--lado) 2rem; font-size: 0.95rem; }
+@media (max-width: 860px) { .rodape-dentro { grid-template-columns: 1fr 1fr; } .rodape address { grid-column: 1 / -1; } .placa { justify-self: start; grid-column: 1 / -1; } }
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	*, *::before, *::after { transition: none !important; animation: none !important; }
+}

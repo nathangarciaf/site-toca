@@ -1,0 +1,51 @@
+---
+import { getImage } from 'astro:assets';
+import onda from '../../assets/marca/onda.png';
+import { fotos } from '../../data/fotos';
+import { raiz, site } from '../../data/site';
+
+interface Props {
+	titulo?: string;
+	descricao?: string;
+}
+const { titulo, descricao = site.descricao } = Astro.props;
+const completo = titulo
+	? `${titulo} | ${site.nome}, Regência – ES`
+	: `${site.nome} | Pousada e surfhouse em Regência, Linhares – ES`;
+const social = await getImage({ src: fotos.fachada.src, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const url = new URL(Astro.url.pathname, Astro.site);
+const dados = {
+	'@context': 'https://schema.org',
+	'@type': 'LodgingBusiness',
+	name: site.nome,
+	url: new URL(raiz, Astro.site),
+	telephone: '+55 27 99859-1592',
+	email: site.email,
+	image: new URL(social.src, Astro.site),
+	address: {
+		'@type': 'PostalAddress',
+		streetAddress: 'Av. Principal, s/n, Regência',
+		addressLocality: 'Linhares',
+		addressRegion: 'ES',
+		postalCode: '29914-000',
+		addressCountry: 'BR',
+	},
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" type="image/png" href={onda.src} />
+<title>{completo}</title>
+<meta name="description" content={descricao} />
+{/* Em avaliação: retire esta linha quando a versão escolhida for para o ar. */}
+<meta name="robots" content="noindex" />
+<link rel="canonical" href={url} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:url" content={url} />
+<meta property="og:title" content={completo} />
+<meta property="og:description" content={descricao} />
+<meta property="og:image" content={new URL(social.src, Astro.site)} />
+<meta name="twitter:card" content="summary_large_image" />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(dados)} />

@@ -1,0 +1,62 @@
+---
+import '../styles/b.css';
+import { Font, Image } from 'astro:assets';
+import logo from '../assets/marca/logo.png';
+import Cabeca from '../components/comum/Cabeca.astro';
+import { menu, rota, site, whatsapp } from '../data/site';
+
+interface Props {
+	titulo?: string;
+	descricao?: string;
+}
+const { titulo, descricao } = Astro.props;
+const aqui = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<Cabeca titulo={titulo} descricao={descricao} />
+		<Font cssVariable="--fonte-londrina" preload />
+		<Font cssVariable="--fonte-figtree" preload />
+	</head>
+	<body>
+		<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+		<header class="topo">
+			<a class="marca" href={rota('b')}>
+				<Image src={logo} alt="Toca do Ceará, página inicial" width={151} height={211} loading="eager" />
+			</a>
+			<button class="abrir-menu" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button>
+			<nav id="menu" aria-label="Principal">
+				{menu.map((m) => (
+					<a href={rota('b', m.pagina)} aria-current={aqui === rota('b', m.pagina) ? 'page' : undefined} class:list={{ destaque: m.pagina === 'reservas' }}>{m.nome}</a>
+				))}
+			</nav>
+		</header>
+		<main id="conteudo"><slot /></main>
+		<footer class="rodape">
+			<div class="varanda" aria-hidden="true"></div>
+			<div class="rodape-dentro">
+				<div class="placa"><Image src={logo} alt="Logo da Toca do Ceará, pousada e surfhouse" width={151} height={211} /></div>
+				<address>
+					<p class="grande"><a href={site.telefoneLink}>{site.telefone}</a></p>
+					<p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+					<p>{site.endereco}</p>
+				</address>
+				<nav aria-label="Rodapé">
+					{menu.map((m) => <a href={rota('b', m.pagina)}>{m.nome}</a>)}
+				</nav>
+				<nav aria-label="Contato">
+					<a href={whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+					<a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
+					<a href={site.booking} target="_blank" rel="noopener">Booking</a>
+					<a href={rota('b', 'politica-de-privacidade')}>Política de Privacidade</a>
+				</nav>
+			</div>
+			<p class="direitos">© {new Date().getFullYear()} Toca do Ceará</p>
+		</footer>
+		<script>
+			import '../scripts/menu';
+		</script>
+	</body>
+</html>

@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import { fotos } from '../../data/fotos';
+import { servicos, servicosIntro, whatsapp } from '../../data/site';
+import Layout from '../../layouts/VersaoA.astro';
+---
+
+<Layout titulo="Serviços" descricao="Suítes completas, café da manhã, piscina, academia e internet rápida em Regência, Linhares.">
+	<div class="titulo-pagina"><h1>Serviços</h1><p>{servicosIntro}</p></div>
+	<div class="corpo">
+		<div class="imagens">
+			<Image src={fotos.piscina.src} alt={fotos.piscina.alt} widths={[381]} sizes="381px" loading="eager" />
+			<Image src={fotos.academia.src} alt={fotos.academia.alt} widths={[381, 675]} sizes="381px" />
+		</div>
+		<div class="lista">
+			{servicos.map((s) => (<section><h2>{s.nome}</h2><p>{s.texto}</p></section>))}
+			<a class="botao" href={whatsapp} target="_blank" rel="noopener">Fazer reserva</a>
+		</div>
+	</div>
+</Layout>
+
+<style>
+	.corpo { display: grid; grid-template-columns: minmax(0, 381px) 1fr; gap: clamp(2.5rem, 8vw, 8rem); padding: 0 var(--lado) var(--respiro); align-items: start; }
+	.imagens { display: grid; gap: var(--vao); }
+	.imagens img { display: block; width: 100%; height: auto; }
+	.lista section { padding: 1.75rem 0; border-top: 1px solid var(--fio); }
+	.lista h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+	.lista p { margin-top: 0.6rem; max-width: 38rem; color: var(--tinta-suave); }
+	.lista .botao { margin-top: 1rem; }
+	@media (max-width: 760px) { .corpo { grid-template-columns: 1fr; } .imagens { grid-template-columns: 1fr 1fr; } .imagens img { aspect-ratio: 3 / 4; object-fit: cover; } }
+</style>

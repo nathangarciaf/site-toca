@@ -1,0 +1,134 @@
+---
+import { Image } from 'astro:assets';
+import Horizonte from '../../components/a/Horizonte.astro';
+import FormEstadia from '../../components/comum/FormEstadia.astro';
+import Mapa from '../../components/comum/Mapa.astro';
+import Perguntas from '../../components/comum/Perguntas.astro';
+import { fotos } from '../../data/fotos';
+import { quemSomos, rota, servicos, servicosIntro, site } from '../../data/site';
+import Layout from '../../layouts/VersaoA.astro';
+---
+
+<Layout>
+	<section class="abertura">
+		<div class="foto">
+			<Image src={fotos.fachada.src} alt={fotos.fachada.alt} widths={[640, 1000, 1600]} sizes="100vw" loading="eager" decoding="sync" fetchpriority="high" />
+			<div class="chamada">
+				<h1>{site.slogan}</h1>
+				<p>Pousada e surfhouse em Regência, no litoral do Espírito Santo</p>
+			</div>
+		</div>
+		<div class="consulta"><FormEstadia /></div>
+	</section>
+
+	<section class="faixa sobre">
+		<div class="sobre-texto">
+			<h2>Desde 2013 na vila de Regência, dentro da reserva de Comboios</h2>
+			<p>{quemSomos[1]}</p>
+			<p>
+				Nota <strong>{site.nota}</strong> no <a href={site.booking} target="_blank" rel="noopener">Booking</a>.
+			</p>
+			<a class="link" href={rota('a', 'quem-somos')}>Conheça a nossa história</a>
+		</div>
+		<figure>
+			<Image src={fotos.quiosque.src} alt={fotos.quiosque.alt} widths={[400, 700, 899]} sizes="(max-width: 860px) 100vw, 36vw" />
+			<figcaption>{fotos.quiosque.legenda}</figcaption>
+		</figure>
+	</section>
+
+	<section class="regencia">
+		<div class="regencia-titulo">
+			<h2>O rio, a praia e as tartarugas no mesmo horizonte</h2>
+		</div>
+		<Horizonte />
+	</section>
+
+	<section class="faixa areia servicos">
+		<div class="servicos-lado">
+			<h2>Conforto e simplicidade</h2>
+			<p>{servicosIntro}</p>
+			<a class="link" href={rota('a', 'servicos')}>Ver todos os serviços</a>
+		</div>
+		<dl>
+			{servicos.slice(0, 9).map((s) => (<div><dt>{s.curto}</dt><dd>{s.texto}</dd></div>))}
+		</dl>
+	</section>
+
+	<section class="surf">
+		<Image src={fotos.surf1.src} alt={fotos.surf1.alt} widths={[480, 777]} sizes="(max-width: 860px) 100vw, 55vw" />
+		<div>
+			<h2>Ondas ranqueadas entre as melhores do Brasil</h2>
+			<p>{fotos.surf1.legenda}.</p>
+		</div>
+	</section>
+
+	<a class="panorama" href={rota('a', 'galeria-de-fotos')}>
+		<Image src={fotos.aerea.src} alt={fotos.aerea.alt} widths={[640, 1000, 1600]} sizes="100vw" />
+		<span class="botao">Ver todas as fotos</span>
+	</a>
+
+	<section class="faixa duvidas">
+		<h2>Perguntas frequentes</h2>
+		<Perguntas />
+	</section>
+
+	<section class="chegar">
+		<div>
+			<h2>Como chegar</h2>
+			<p>{site.endereco}</p>
+			<a class="botao" href={rota('a', 'reservas')}>Pedir um orçamento</a>
+		</div>
+		<Mapa />
+	</section>
+</Layout>
+
+<style>
+	.foto { position: relative; height: clamp(480px, calc(100svh - 150px), 860px); }
+	.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; }
+	.foto::after { content: ''; position: absolute; inset: 30% 0 0; background: linear-gradient(to top, rgb(24 14 50 / 0.86), rgb(24 14 50 / 0.5) 45%, transparent); }
+	.chamada { position: absolute; z-index: 1; left: var(--lado); right: var(--lado); bottom: calc(3.25rem + 48px); color: #fff; }
+	.chamada p { font-size: clamp(1.05rem, 1.6vw, 1.3rem); margin-top: 1rem; }
+	.consulta { position: relative; z-index: 2; margin: -56px var(--lado) 0; border-bottom: 1px solid var(--tinta); }
+
+	.sobre { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(2rem, 8vw, 8rem); align-items: center; }
+	.sobre-texto { display: grid; gap: 1.5rem; justify-items: start; }
+	.sobre-texto p { max-width: 36rem; color: var(--tinta-suave); font-size: 1.125rem; }
+	.sobre-texto strong { font: 400 2rem/1 var(--titulo); color: var(--tinta); }
+	.sobre figure { margin: 0; }
+	.sobre img { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 70%; }
+	.sobre figcaption { padding-top: 0.75rem; }
+
+	.regencia { padding-bottom: var(--respiro); }
+	.regencia-titulo { padding: 0 var(--lado) clamp(2rem, 4vw, 3.5rem); }
+	.regencia-titulo h2 { max-width: 17ch; }
+
+	.servicos { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(2.5rem, 7vw, 7rem); align-items: start; }
+	.servicos-lado { position: sticky; top: 8rem; display: grid; gap: 1.5rem; justify-items: start; }
+	dl { margin: 0; border-top: 1px solid #cdbfb3; }
+	dl div { display: grid; grid-template-columns: 12rem 1fr; gap: 0.35rem 2rem; padding: 1.35rem 0; border-bottom: 1px solid #cdbfb3; }
+	dt { font: 400 1.35rem/1.25 var(--titulo); }
+	dd { margin: 0; color: #4f4664; }
+
+	.surf { background: var(--tinta); color: #fff; display: grid; grid-template-columns: 55fr 45fr; align-items: center; }
+	.surf img { display: block; width: 100%; height: 100%; object-fit: cover; }
+	.surf div { padding: clamp(2.5rem, 6vw, 6rem) var(--lado) clamp(2.5rem, 6vw, 6rem) clamp(1.25rem, 5vw, 5rem); }
+	.surf p { margin-top: 1.5rem; max-width: 28rem; color: #d6cfe6; }
+
+	.panorama { display: block; position: relative; overflow: hidden; }
+	.panorama img { display: block; width: 100%; height: clamp(320px, 52vw, 720px); object-fit: cover; }
+	.panorama .botao { position: absolute; right: var(--lado); bottom: var(--lado); }
+	.panorama:hover .botao { background: var(--violeta); }
+
+	.duvidas { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(2rem, 7vw, 7rem); align-items: start; }
+
+	.chegar { display: grid; grid-template-columns: 1fr 1.5fr; align-items: stretch; background: var(--areia); }
+	.chegar > div { padding: clamp(2.5rem, 5vw, 5rem) var(--lado); display: grid; align-content: center; justify-items: start; gap: 1.5rem; }
+
+	@media (max-width: 860px) {
+		.sobre, .servicos, .surf, .duvidas, .chegar { grid-template-columns: 1fr; }
+		.servicos-lado { position: static; }
+		.foto { height: clamp(420px, 72svh, 640px); }
+		.consulta { margin: -40px var(--lado) 0; border: 1px solid var(--fio); }
+	}
+	@media (max-width: 560px) { dl div { grid-template-columns: 1fr; } }
+</style>

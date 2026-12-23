@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import { fotos } from '../../data/fotos';
+import { quemSomos, whatsapp } from '../../data/site';
+import Layout from '../../layouts/VersaoB.astro';
+---
+
+<Layout titulo="Quem Somos" descricao="Desde 2013, a Toca do Ceará oferece hospedagem aconchegante em Regência, Linhares, com café da manhã, lazer e contato com a natureza.">
+	<div class="titulo-pagina coral"><h1>Quem Somos</h1></div>
+	<section class="linha">
+		<Image src={fotos.fachada2.src} alt={fotos.fachada2.alt} widths={[640, 1000, 1600]} sizes="(max-width: 860px) 100vw, 50vw" loading="eager" />
+		<div><p>{quemSomos[0]}</p></div>
+	</section>
+	<section class="linha inversa">
+		<Image src={fotos.surf4.src} alt={fotos.surf4.alt} widths={[480, 777]} sizes="(max-width: 860px) 100vw, 50vw" />
+		<div class="amarelo"><p>{quemSomos[1]}</p></div>
+	</section>
+	<section class="linha">
+		<Image src={fotos.quiosque.src} alt={fotos.quiosque.alt} widths={[480, 899]} sizes="(max-width: 860px) 100vw, 50vw" style="object-position:50% 45%" />
+		<div><p>{quemSomos[2]}</p><p>{quemSomos[3]}</p></div>
+	</section>
+	<section class="faixa azul convite">
+		<h2>Venha viver essa experiência!</h2>
+		<a class="botao" href={whatsapp} target="_blank" rel="noopener">Entrar em contato</a>
+	</section>
+</Layout>
+
+<style>
+	.linha { display: grid; grid-template-columns: 1fr 1fr; }
+	.linha img { display: block; width: 100%; height: 100%; min-height: 340px; aspect-ratio: 4 / 3; object-fit: cover; }
+	.linha div { padding: clamp(2rem, 5vw, 5rem) var(--lado); display: grid; align-content: center; gap: 1.3rem; font-size: 1.2rem; }
+	.inversa img { order: 2; }
+	.convite { display: grid; gap: 2rem; justify-items: start; }
+	.convite .botao { background: #fff; color: var(--tinta); }
+	.convite .botao:hover { background: var(--amarelo); }
+	@media (max-width: 860px) { .linha { grid-template-columns: 1fr; } .inversa img { order: 0; } }
+</style>

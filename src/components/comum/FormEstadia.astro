@@ -1,0 +1,17 @@
+---
+// Barra de datas: monta a mensagem e abre o WhatsApp da pousada.
+import { site } from '../../data/site';
+---
+
+<form class="estadia" data-whatsapp action="https://api.whatsapp.com/send" method="get" target="_blank" rel="noopener">
+	<input type="hidden" name="phone" value={site.whatsappNumero} />
+	<input type="hidden" name="text" value={site.whatsappTexto} data-texto />
+	<label class="campo"><span>Chegada</span><input type="date" data-campo="Chegada" data-chegada required /></label>
+	<label class="campo"><span>Saída</span><input type="date" data-campo="Saída" data-saida required /></label>
+	<label class="campo"><span>Adultos</span><input type="number" data-campo="Adultos" min="1" max="30" value="2" required /></label>
+	<label class="campo"><span>Crianças</span><input type="number" data-campo="Crianças" min="0" max="20" value="0" required /></label>
+	<button class="botao" type="submit">Consultar no WhatsApp</button>
+</form>
+<script>
+	import '../../scripts/whatsapp';
+</script>

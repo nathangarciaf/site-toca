@@ -1,0 +1,22 @@
+---
+import { site } from '../../data/site';
+---
+
+<form class="orcamento" data-whatsapp action="https://api.whatsapp.com/send" method="get" target="_blank" rel="noopener">
+	<input type="hidden" name="phone" value={site.whatsappNumero} />
+	<input type="hidden" name="text" value={site.whatsappTexto} data-texto />
+	<label class="campo"><span>Nome</span><input type="text" data-campo="Nome" autocomplete="name" required /></label>
+	<label class="campo"><span>Telefone</span><input type="tel" data-campo="Telefone" autocomplete="tel" required /></label>
+	<label class="campo"><span>E-mail</span><input type="email" data-campo="E-mail" autocomplete="email" required /></label>
+	<label class="campo"><span>Assunto (opcional)</span><input type="text" data-campo="Assunto" /></label>
+	<label class="campo largo"><span>Chegada (opcional)</span><input type="date" data-campo="Chegada" data-chegada /></label>
+	<label class="campo largo"><span>Saída (opcional)</span><input type="date" data-campo="Saída" data-saida /></label>
+	<label class="campo inteiro"><span>Detalhes</span><textarea rows="4" data-campo="Detalhes" required></textarea></label>
+	<div class="inteiro envio">
+		<button class="botao" type="submit">Enviar pelo WhatsApp</button>
+		<p>O WhatsApp abre com a mensagem pronta. É só tocar em enviar.</p>
+	</div>
+</form>
+<script>
+	import '../../scripts/whatsapp';
+</script>
