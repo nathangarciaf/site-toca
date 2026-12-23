@@ -41,7 +41,7 @@ const itens = await Promise.all(
 	.mural a:hover img { transform: scale(1.03); }
 	.mural p { margin: 0.5rem 0 0.75rem; font-size: 0.95rem; }
 	@media (max-width: 640px) { .mural { columns: 2; } }
-	.ampliada { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; margin: 0; padding: 1rem; background: rgb(17 12 30 / 0.96); color: #fff; }
+	.ampliada { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; margin: 0; padding: 1rem; background: rgb(17 12 30 / 0.96); color: #fff; }
 	.ampliada[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; justify-items: center; gap: 0.75rem; }
 	.ampliada img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; align-self: center; }
 	.ampliada p { margin: 0; min-height: 1.5em; text-align: center; }
@@ -59,6 +59,36 @@ const itens = await Promise.all(
 	const legenda = caixa.querySelector<HTMLElement>('[data-legenda-ampliada]')!;
 	const posicao = caixa.querySelector<HTMLElement>('[data-posicao]')!;
 	let atual = 0;
+	const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const miniatura = () => links[atual].querySelector('img')!;
+	// A miniatura cresce até virar a foto ampliada, e volta ao fechar.
+	const transformar = (de: HTMLElement, para: () => HTMLElement, muda: () => void) => {
+		if (quieto || !document.startViewTransition) return muda();
+		document.documentElement.dataset.ampliando = '';
+		de.style.viewTransitionName = 'foto';
+		let chegada: HTMLElement | undefined;
+		const t = document.startViewTransition(() => {
+			de.style.viewTransitionName = '';
+			muda();
+			chegada = para();
+			chegada.style.viewTransitionName = 'foto';
+		});
+		t.finished.finally(() => {
+			if (chegada) chegada.style.viewTransitionName = '';
+			delete document.documentElement.dataset.ampliando;
+		});
+	};
+	const fechar = () => {
+		const { top, bottom } = miniatura().getBoundingClientRect();
+		if (bottom > 0 && top < innerHeight) return transformar(img, miniatura, () => caixa.close());
+		// A foto atual está longe na página: fecha direto e vai até ela.
+		caixa.close();
+		links[atual].scrollIntoView({ block: 'center', behavior: 'instant' });
+	};
+	const passar = (lado: number) => {
+		mostrar(atual + lado);
+		if (!quieto) img.animate([{ opacity: 0.2, transform: `translateX(${lado * 40}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+	};
 	const mostrar = (i: number) => {
 		atual = (i + links.length) % links.length;
 		img.src = links[atual].href;
@@ -70,17 +100,31 @@ const itens = await Promise.all(
 		a.addEventListener('click', (e) => {
 			if (e.metaKey || e.ctrlKey || e.shiftKey) return;
 			e.preventDefault();
-			mostrar(i);
-			caixa.showModal();
+			// Espera um instante pela foto grande, para ela já crescer nítida.
+			const grande = new Image();
+			grande.src = a.href;
+			const pronta = Promise.race([grande.decode().catch(() => {}), new Promise((r) => setTimeout(r, 600))]);
+			pronta.then(() => {
+				if (caixa.open) return;
+				atual = i;
+				transformar(miniatura(), () => img, () => {
+					mostrar(i);
+					caixa.showModal();
+				});
+			});
 		}),
 	);
-	caixa.querySelector('[data-anterior]')!.addEventListener('click', () => mostrar(atual - 1));
-	caixa.querySelector('[data-proxima]')!.addEventListener('click', () => mostrar(atual + 1));
-	caixa.querySelector('[data-fechar]')!.addEventListener('click', () => caixa.close());
-	caixa.addEventListener('click', (e) => e.target === caixa && caixa.close());
+	caixa.querySelector('[data-anterior]')!.addEventListener('click', () => passar(-1));
+	caixa.querySelector('[data-proxima]')!.addEventListener('click', () => passar(1));
+	caixa.querySelector('[data-fechar]')!.addEventListener('click', fechar);
+	caixa.addEventListener('click', (e) => e.target === caixa && fechar());
 	caixa.addEventListener('keydown', (e) => {
-		if (e.key === 'ArrowLeft') mostrar(atual - 1);
-		if (e.key === 'ArrowRight') mostrar(atual + 1);
+		if (e.key === 'ArrowLeft') passar(-1);
+		if (e.key === 'ArrowRight') passar(1);
 	});
-	caixa.addEventListener('close', () => links[atual].focus());
+	caixa.addEventListener('cancel', (e) => {
+		e.preventDefault();
+		fechar();
+	});
+	caixa.addEventListener('close', () => links[atual].focus({ preventScroll: true }));
 </script>

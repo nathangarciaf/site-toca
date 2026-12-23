@@ -2,11 +2,12 @@
 import { Image } from 'astro:assets';
 import { fotos } from '../data/fotos';
 import { quemSomos, whatsapp } from '../data/site';
+import Letras from '../components/Letras.astro';
 import Layout from '../layouts/Base.astro';
 ---
 
 <Layout titulo="Quem Somos" descricao="Desde 2013, a Toca do Ceará oferece hospedagem aconchegante em Regência, Linhares, com café da manhã, lazer e contato com a natureza.">
-	<div class="titulo-pagina coral"><h1>Quem Somos</h1></div>
+	<div class="titulo-pagina coral"><h1><Letras texto="Quem Somos" /></h1></div>
 	<section class="linha">
 		<Image src={fotos.fachada2.src} alt={fotos.fachada2.alt} widths={[640, 1000, 1600]} sizes="(max-width: 860px) 100vw, 50vw" loading="eager" />
 		<div><p>{quemSomos[0]}</p></div>

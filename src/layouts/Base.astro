@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/animacoes.css';
 import { Font, Image } from 'astro:assets';
 import logo from '../assets/marca/logo.png';
 import Cabeca from '../components/Cabeca.astro';
@@ -57,6 +58,7 @@ const aqui = Astro.url.pathname.replace(/\/?$/, '/');
 		</footer>
 		<script>
 			import '../scripts/menu';
+			import '../scripts/animacoes';
 		</script>
 	</body>
 </html>

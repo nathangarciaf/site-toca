@@ -2,11 +2,12 @@
 import FormOrcamento from '../components/FormOrcamento.astro';
 import Mapa from '../components/Mapa.astro';
 import { site, whatsapp } from '../data/site';
+import Letras from '../components/Letras.astro';
 import Layout from '../layouts/Base.astro';
 ---
 
 <Layout titulo="Reservas" descricao="Peça seu orçamento e reserve sua estadia na Toca do Ceará, em Regência, pelo WhatsApp ou telefone.">
-	<div class="titulo-pagina azul"><h1>Reservas</h1><p>Recomendamos reservar com antecedência para garantir disponibilidade.</p></div>
+	<div class="titulo-pagina azul"><h1><Letras texto="Reservas" /></h1><p>Recomendamos reservar com antecedência para garantir disponibilidade.</p></div>
 	<div class="corpo">
 		<section class="amarelo"><h2>Orçamento rápido</h2><FormOrcamento /></section>
 		<aside class="parede">

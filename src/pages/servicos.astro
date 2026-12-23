@@ -2,12 +2,13 @@
 import { Image } from 'astro:assets';
 import { fotos } from '../data/fotos';
 import { servicos, servicosIntro, whatsapp } from '../data/site';
+import Letras from '../components/Letras.astro';
 import Layout from '../layouts/Base.astro';
 const cores = ['branco', 'coral', 'parede', 'amarelo', 'azul', 'verde', 'parede', 'coral', 'branco', 'amarelo'];
 ---
 
 <Layout titulo="Serviços" descricao="Suítes completas, café da manhã, piscina, academia e internet rápida em Regência, Linhares.">
-	<div class="titulo-pagina verde"><h1>Serviços</h1><p>{servicosIntro}</p></div>
+	<div class="titulo-pagina verde"><h1><Letras texto="Serviços" /></h1><p>{servicosIntro}</p></div>
 	<div class="quadros">
 		{servicos.map((s, i) => (<section class={cores[i]}><h2>{s.nome}</h2><p>{s.texto}</p></section>))}
 	</div>

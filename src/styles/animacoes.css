@@ -1,0 +1,68 @@
+/* Animações do site. O que começa escondido só é escondido pelo script
+   (classe .espera), então sem JavaScript tudo aparece normalmente. */
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.palavra { display: inline-block; white-space: nowrap; }
+.letra { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+	/* 1. Títulos: as letras chegam em sequência e depois uma onda passa por elas */
+	h1 .letra { animation: letra-chega 0.75s cubic-bezier(0.2, 1.3, 0.4, 1) calc(var(--i) * 35ms) backwards; }
+	.letra { transition: translate 0.25s ease-out; }
+	.passa-onda .letra { animation: crista 0.8s ease-in-out calc(var(--i) * 40ms); }
+
+	/* 2. Capa: a foto se abre a partir do painel azul */
+	.abertura { background: var(--coral); }
+	.abertura > img { animation: abre-direita 0.95s cubic-bezier(0.7, 0, 0.2, 1) backwards; }
+
+	/* 3. Entradas ao rolar: texto sobe, foto se abre, foto do mural pousa */
+	main { overflow-x: clip; } /* foto girada, à espera, não cria rolagem lateral */
+	[data-entrada] { transition: opacity 0.6s ease-out, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1); transition-delay: var(--atraso, 0ms); }
+	[data-entrada='sobe'].espera { opacity: 0; transform: translateY(32px); }
+	[data-entrada='pousa'].espera { opacity: 0; transform: translateY(46px) rotate(var(--giro, -4deg)); }
+	[data-entrada='abre-cima'].espera { clip-path: inset(100% 0 0 0); }
+	[data-entrada='abre-baixo'].espera { clip-path: inset(0 0 100% 0); }
+	[data-entrada='abre-lado'].espera { clip-path: inset(0 100% 0 0); }
+
+	/* 4. Fachada: as portas dão uma espiada quando aparecem */
+	[data-porta].espia span { animation: espia 1.1s ease-in-out calc(var(--i) * 120ms); }
+
+	/* 5. Botão enche de baixo para cima, como a maré */
+	.botao { background-image: linear-gradient(var(--tinta), var(--tinta)); background-repeat: no-repeat; background-position: bottom; background-size: 100% 0; transition: background-size 0.35s cubic-bezier(0.3, 0.8, 0.3, 1), background-color 0.2s; }
+	.botao:hover { background-color: var(--violeta); background-size: 100% 100%; }
+	.botao:active { transform: translateY(2px); }
+
+	/* 6. Menu do celular: as faixas coloridas se desenrolam */
+	@media (max-width: 940px) {
+		.topo nav[data-aberto] a { animation: abre-direita 0.4s cubic-bezier(0.3, 0.8, 0.3, 1) backwards; }
+		.topo nav a:nth-child(2) { animation-delay: 45ms !important; }
+		.topo nav a:nth-child(3) { animation-delay: 90ms !important; }
+		.topo nav a:nth-child(4) { animation-delay: 135ms !important; }
+		.topo nav a:nth-child(5) { animation-delay: 180ms !important; }
+		.topo nav a:nth-child(6) { animation-delay: 225ms !important; }
+	}
+
+	/* 7. Perguntas abrem com altura suave */
+	.perguntas summary::after { transition: rotate 0.35s; }
+	.perguntas details[open] summary::after { rotate: 180deg; }
+	@supports (interpolate-size: allow-keywords) {
+		.perguntas { interpolate-size: allow-keywords; }
+		.perguntas details::details-content { height: 0; overflow: clip; transition: height 0.35s ease, content-visibility 0.35s allow-discrete; }
+		.perguntas details[open]::details-content { height: auto; }
+	}
+
+	/* 8. Troca de página: a próxima sobe como uma onda */
+	@view-transition { navigation: auto; }
+	.topo { view-transition-name: topo; }
+	html[data-ampliando] .topo { view-transition-name: none; }
+	html:not([data-ampliando])::view-transition-old(root) { animation: none; }
+	html:not([data-ampliando])::view-transition-new(root) { animation: onda-sobe 0.55s cubic-bezier(0.5, 0, 0.2, 1); mix-blend-mode: normal; }
+	::view-transition-group(foto) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.3, 0.8, 0.3, 1); }
+}
+
+@keyframes letra-chega { from { opacity: 0; transform: translateY(0.6em) rotate(9deg); } }
+@keyframes crista { 45% { translate: 0 -0.16em; } }
+@keyframes abre-direita { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes espia { 40%, 55% { transform: rotateY(-28deg); } }
+@keyframes onda-sobe { from { clip-path: ellipse(130% 0% at 50% 100%); } to { clip-path: ellipse(130% 160% at 50% 100%); } }
+
+@media print { .espera { opacity: 1 !important; transform: none !important; clip-path: none !important; } }

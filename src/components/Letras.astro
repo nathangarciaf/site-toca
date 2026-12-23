@@ -1,0 +1,11 @@
+---
+// Título com as letras separadas, para a onda poder passar por elas.
+// O leitor de tela recebe o texto inteiro, uma vez só.
+interface Props {
+	texto: string;
+}
+let n = 0;
+const palavras = Astro.props.texto.split(' ').map((p) => [...p].map((letra) => ({ letra, i: n++ })));
+---
+
+<span class="so-leitor">{Astro.props.texto}</span><span class="letras" aria-hidden="true">{palavras.map((p) => <Fragment><span class="palavra">{p.map(({ letra, i }) => <span class="letra" style={`--i:${i}`}>{letra}</span>)}</span>{' '}</Fragment>)}</span>
