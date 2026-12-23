@@ -1,25 +1,28 @@
 ---
 import '../styles/global.css';
-import '../styles/animacoes.css';
 import { Font, Image } from 'astro:assets';
 import logo from '../assets/marca/logo.png';
 import Cabeca from '../components/Cabeca.astro';
-import { menu, rota, site, whatsapp } from '../data/site';
+import { menu, site, whatsapp } from '../data/site';
+import { versaoDe } from '../data/versoes';
+import animacoes from '../styles/animacoes.css?url';
 
 interface Props {
 	titulo?: string;
 	descricao?: string;
 }
 const { titulo, descricao } = Astro.props;
+const { animado, rota } = versaoDe(Astro.url);
 const aqui = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-animado={animado || undefined}>
 	<head>
 		<Cabeca titulo={titulo} descricao={descricao} />
 		<Font cssVariable="--fonte-londrina" preload />
 		<Font cssVariable="--fonte-figtree" preload />
+		{animado && <link rel="stylesheet" href={animacoes} />}
 	</head>
 	<body>
 		<a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -58,7 +61,7 @@ const aqui = Astro.url.pathname.replace(/\/?$/, '/');
 		</footer>
 		<script>
 			import '../scripts/menu';
-			import '../scripts/animacoes';
 		</script>
+		{animado && <script>import '../scripts/animacoes';</script>}
 	</body>
 </html>

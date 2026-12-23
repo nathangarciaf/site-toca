@@ -1,7 +1,10 @@
 ---
-import Galeria from '../components/Galeria.astro';
-import Letras from '../components/Letras.astro';
-import Layout from '../layouts/Base.astro';
+import Galeria from '../../components/Galeria.astro';
+import Letras from '../../components/Letras.astro';
+import { caminhos } from '../../data/versoes';
+import Layout from '../../layouts/Base.astro';
+
+export const getStaticPaths = () => caminhos;
 ---
 
 <Layout titulo="Fotos" descricao="Fotos da pousada Toca do Ceará, da vila de Regência e do surf.">

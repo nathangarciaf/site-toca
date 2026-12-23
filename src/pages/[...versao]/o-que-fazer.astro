@@ -1,9 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import { fotoFarol, fotos, type Foto } from '../data/fotos';
-import { mapaLink, passeios, passeiosIntro } from '../data/site';
-import Letras from '../components/Letras.astro';
-import Layout from '../layouts/Base.astro';
+import { fotoFarol, fotos, type Foto } from '../../data/fotos';
+import { mapaLink, passeios, passeiosIntro } from '../../data/site';
+import Letras from '../../components/Letras.astro';
+import { caminhos, versaoDe } from '../../data/versoes';
+import Layout from '../../layouts/Base.astro';
+
+export const getStaticPaths = () => caminhos;
+const { animado } = versaoDe(Astro.url);
 
 // Na mesma ordem de `passeios`.
 const visual: { foto: Foto; cor: string; pos: string }[] = [
@@ -20,9 +24,9 @@ const visual: { foto: Foto; cor: string; pos: string }[] = [
 		const { foto, cor, pos } = visual[i];
 		return (
 			<section class="lugar">
-				<div class:list={['visual', { farol: foto === fotoFarol }]}>
+				<div class:list={['visual', { farol: animado && foto === fotoFarol }]}>
 					<Image src={foto.src} alt={foto.alt} widths={[480, 777, 1200, 1600]} sizes="(max-width: 860px) 100vw, 50vw" loading={i === 0 ? 'eager' : 'lazy'} style={`object-position:${pos}`} />
-					{foto === fotoFarol && <span class="luzes" aria-hidden="true"><span class="noite"></span><span class="facho"></span><span class="lampada"></span></span>}
+					{animado && foto === fotoFarol && <span class="luzes" aria-hidden="true"><span class="noite"></span><span class="facho"></span><span class="lampada"></span></span>}
 					{foto.credito && <small>{foto.credito}</small>}
 				</div>
 				<div class:list={['texto', cor]}>

@@ -16,7 +16,7 @@ const naRaiz = !noGitHubPages || repositorio === `${dono}.github.io`;
 export default defineConfig({
 	site: noGitHubPages ? `https://${dono}.github.io` : 'https://www.tocadoceara.com.br',
 	base: naRaiz ? '/' : `/${process.env.GITHUB_REPOSITORY?.split('/')[1]}`,
-	integrations: [sitemap()],
+	integrations: [sitemap({ filter: (pagina) => !pagina.includes('/animado/') })],
 	devToolbar: { enabled: false },
 	fonts: [
 		{ provider, subsets, name: 'Londrina Solid', cssVariable: '--fonte-londrina', weights: [400, 900], styles: ['normal'], fallbacks: ['sans-serif'] },

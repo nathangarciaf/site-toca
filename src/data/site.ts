@@ -23,9 +23,6 @@ export const whatsapp = `https://api.whatsapp.com/send?phone=${site.whatsappNume
 /** Raiz do site, sempre com barra no fim. No GitHub Pages inclui o nome do repositório. */
 export const raiz = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-/** Monta o endereço de uma página do site. */
-export const rota = (pagina = '') => `${raiz}${pagina ? pagina + '/' : ''}`;
-
 export const menu = [
 	{ nome: 'Quem Somos', pagina: 'quem-somos' },
 	{ nome: 'Acomodações', pagina: 'acomodacoes' },

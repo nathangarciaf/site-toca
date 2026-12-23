@@ -59,11 +59,11 @@ const itens = await Promise.all(
 	const legenda = caixa.querySelector<HTMLElement>('[data-legenda-ampliada]')!;
 	const posicao = caixa.querySelector<HTMLElement>('[data-posicao]')!;
 	let atual = 0;
-	const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const quieto = !('animado' in document.documentElement.dataset) || matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const miniatura = () => links[atual].querySelector('img')!;
 	// A miniatura cresce até virar a foto ampliada, e volta ao fechar.
 	const transformar = (de: HTMLElement, para: () => HTMLElement, muda: () => void) => {
-		if (quieto || !document.startViewTransition) return muda();
+		if (!document.startViewTransition) return muda();
 		document.documentElement.dataset.ampliando = '';
 		de.style.viewTransitionName = 'foto';
 		let chegada: HTMLElement | undefined;
@@ -79,6 +79,7 @@ const itens = await Promise.all(
 		});
 	};
 	const fechar = () => {
+		if (quieto) return caixa.close();
 		const { top, bottom } = miniatura().getBoundingClientRect();
 		if (bottom > 0 && top < innerHeight) return transformar(img, miniatura, () => caixa.close());
 		// A foto atual está longe na página: fecha direto e vai até ela.
@@ -100,6 +101,11 @@ const itens = await Promise.all(
 		a.addEventListener('click', (e) => {
 			if (e.metaKey || e.ctrlKey || e.shiftKey) return;
 			e.preventDefault();
+			if (quieto) {
+				mostrar(i);
+				caixa.showModal();
+				return;
+			}
 			// Espera um instante pela foto grande, para ela já crescer nítida.
 			const grande = new Image();
 			grande.src = a.href;
@@ -126,5 +132,5 @@ const itens = await Promise.all(
 		e.preventDefault();
 		fechar();
 	});
-	caixa.addEventListener('close', () => links[atual].focus({ preventScroll: true }));
+	caixa.addEventListener('close', () => links[atual].focus({ preventScroll: !quieto }));
 </script>

@@ -13,7 +13,8 @@ const completo = titulo
 	? `${titulo} | ${site.nome}, Regência – ES`
 	: `${site.nome} | Pousada e surfhouse em Regência, Linhares – ES`;
 const social = await getImage({ src: fotos.rede.src, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
-const url = new URL(Astro.url.pathname, Astro.site);
+// As duas versões têm o mesmo conteúdo: para o Google, a convencional é a oficial.
+const url = new URL(Astro.url.pathname.replace(`${raiz}animado/`, raiz), Astro.site);
 const dados = {
 	'@context': 'https://schema.org',
 	'@type': 'LodgingBusiness',

@@ -1,9 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import { fotos } from '../data/fotos';
-import { quemSomos, whatsapp } from '../data/site';
-import Letras from '../components/Letras.astro';
-import Layout from '../layouts/Base.astro';
+import { fotos } from '../../data/fotos';
+import { quemSomos, whatsapp } from '../../data/site';
+import Letras from '../../components/Letras.astro';
+import { caminhos } from '../../data/versoes';
+import Layout from '../../layouts/Base.astro';
+
+export const getStaticPaths = () => caminhos;
 ---
 
 <Layout titulo="Quem Somos" descricao="Desde 2013, a Toca do Ceará oferece hospedagem aconchegante em Regência, Linhares, com café da manhã, lazer e contato com a natureza.">

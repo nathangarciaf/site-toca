@@ -1,11 +1,14 @@
 ---
-// Título com as letras separadas, para a onda poder passar por elas.
-// O leitor de tela recebe o texto inteiro, uma vez só.
+// Na versão animada, separa as letras do título para a onda poder passar por elas.
+// O leitor de tela recebe o texto inteiro, uma vez só. Na convencional, é só o texto.
+import { versaoDe } from '../data/versoes';
 interface Props {
 	texto: string;
 }
+const { texto } = Astro.props;
+const { animado } = versaoDe(Astro.url);
 let n = 0;
-const palavras = Astro.props.texto.split(' ').map((p) => [...p].map((letra) => ({ letra, i: n++ })));
+const palavras = texto.split(' ').map((p) => [...p].map((letra) => ({ letra, i: n++ })));
 ---
 
-<span class="so-leitor">{Astro.props.texto}</span><span class="letras" aria-hidden="true">{palavras.map((p) => <Fragment><span class="palavra">{p.map(({ letra, i }) => <span class="letra" style={`--i:${i}`}>{letra}</span>)}</span>{' '}</Fragment>)}</span>
+{animado ? <><span class="so-leitor">{texto}</span><span class="letras" aria-hidden="true">{palavras.map((p) => <Fragment><span class="palavra">{p.map(({ letra, i }) => <span class="letra" style={`--i:${i}`}>{letra}</span>)}</span>{' '}</Fragment>)}</span></> : texto}
