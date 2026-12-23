@@ -1,16 +1,15 @@
 ---
 import { Image } from 'astro:assets';
-import Mapa from '../components/Mapa.astro';
-import { fotos } from '../data/fotos';
+import { fotoFarol, fotos, type Foto } from '../data/fotos';
 import { mapaLink, passeios, passeiosIntro } from '../data/site';
 import Layout from '../layouts/Base.astro';
 
-// Na mesma ordem de `passeios`. Sem foto própria do lugar, entra o mapa.
-const visual = [
+// Na mesma ordem de `passeios`.
+const visual: { foto: Foto; cor: string; pos: string }[] = [
 	{ foto: fotos.surf3, cor: 'amarelo', pos: '50% 50%' },
 	{ foto: fotos.barco, cor: 'azul', pos: '50% 60%' },
 	{ foto: fotos.tartarugas, cor: 'verde', pos: '50% 96%' },
-	{ foto: undefined, cor: 'parede', pos: '' },
+	{ foto: fotoFarol, cor: 'parede', pos: '62% 50%' },
 ];
 ---
 
@@ -21,9 +20,8 @@ const visual = [
 		return (
 			<section class="lugar">
 				<div class="visual">
-					{foto
-						? <Image src={foto.src} alt={foto.alt} widths={[480, 777, 1200]} sizes="(max-width: 860px) 100vw, 50vw" loading={i === 0 ? 'eager' : 'lazy'} style={`object-position:${pos}`} />
-						: <Mapa busca={p.busca} titulo={p.nome} />}
+					<Image src={foto.src} alt={foto.alt} widths={[480, 777, 1200, 1600]} sizes="(max-width: 860px) 100vw, 50vw" loading={i === 0 ? 'eager' : 'lazy'} style={`object-position:${pos}`} />
+					{foto.credito && <small>{foto.credito}</small>}
 				</div>
 				<div class:list={['texto', cor]}>
 					<h2>{p.nome}</h2>
@@ -40,7 +38,8 @@ const visual = [
 	.lugar { display: grid; grid-template-columns: 1fr 1fr; }
 	.lugar:nth-of-type(even) .visual { order: 2; }
 	.visual { position: relative; min-height: clamp(340px, 42vw, 620px); }
-	.visual img, .visual :global(.mapa) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+	.visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+	.visual small { position: absolute; right: 0; bottom: 0; padding: 0.3rem 0.6rem; background: #fff; font-size: 0.85rem; line-height: 1.3; }
 	.texto { padding: clamp(2rem, 5vw, 5rem) var(--lado); display: grid; align-content: center; justify-items: start; gap: 1.3rem; }
 	.texto h2 { font-size: clamp(2.4rem, 4.6vw, 4.25rem); }
 	.texto p { max-width: 34rem; font-size: 1.15rem; }

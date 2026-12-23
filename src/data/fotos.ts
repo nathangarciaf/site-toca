@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import academia from '../assets/fotos/academia.jpeg';
 import acai from '../assets/fotos/acai.png';
+import antigoFarol from '../assets/fotos/antigo-farol.jpg';
 import aerea from '../assets/fotos/pousada-aerea.jpeg';
 import barco from '../assets/fotos/passeio-de-barco.jpeg';
 import cafe from '../assets/fotos/cafe-da-manha.png';
@@ -26,6 +27,7 @@ export interface Foto {
 	src: ImageMetadata;
 	alt: string;
 	legenda?: string;
+	credito?: string;
 }
 
 export const fotos = {
@@ -52,5 +54,13 @@ export const fotos = {
 	surf4: { src: surf4, alt: 'Surfista com camiseta da Toca do Ceará caminhando na praia com a prancha' },
 	piscinaFlores: { src: piscinaFlores, alt: 'Hóspede na beira da piscina, entre flores' },
 } satisfies Record<string, Foto>;
+
+// Foto de terceiros: fica fora da galeria da pousada e o crédito é obrigatório.
+// https://commons.wikimedia.org/wiki/File:GustavoLouzada_FarolRegencia_Linhares_ES02_(39969616225).jpg
+export const fotoFarol: Foto = {
+	src: antigoFarol,
+	alt: 'Cúpula do antigo farol de Regência, vermelha com o topo branco, no gramado em frente ao museu',
+	credito: 'Foto: Gustavo Louzada/MTur',
+};
 
 export const todasAsFotos: Foto[] = Object.values(fotos);
