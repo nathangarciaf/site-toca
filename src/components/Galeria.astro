@@ -1,7 +1,7 @@
 ---
 // Mural único com todas as fotos. Clique para ampliar; setas para navegar.
 import { getImage, Image } from 'astro:assets';
-import { todasAsFotos } from '../../data/fotos';
+import { todasAsFotos } from '../data/fotos';
 const itens = await Promise.all(
 	todasAsFotos.map(async (f) => ({
 		...f,

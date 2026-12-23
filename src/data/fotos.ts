@@ -13,11 +13,14 @@ import piscina from '../assets/fotos/piscina-vista.png';
 import piscinaFlores from '../assets/fotos/piscina-flores.png';
 import praia from '../assets/fotos/praia-boca-do-rio.jpeg';
 import quiosque from '../assets/fotos/quiosque.jpeg';
+import rede from '../assets/fotos/rede-jardim.jpg';
 import surf1 from '../assets/fotos/surf-rodrigo-ceara.png';
 import surf2 from '../assets/fotos/surf-2.png';
 import surf3 from '../assets/fotos/surf-3.png';
 import surf4 from '../assets/fotos/surf-4.png';
 import tartarugas from '../assets/fotos/tartarugas.jpeg';
+import varandaAzul from '../assets/fotos/varanda-azul-amarela.jpg';
+import varandaLuminarias from '../assets/fotos/varanda-luminarias.jpg';
 
 export interface Foto {
 	src: ImageMetadata;
@@ -26,6 +29,9 @@ export interface Foto {
 }
 
 export const fotos = {
+	rede: { src: rede, alt: 'Jardim da pousada visto da rede, com palmeiras e as portas de madeira nas paredes amarela e verde' },
+	varandaLuminarias: { src: varandaLuminarias, alt: 'Varanda dos quartos com paredes verde, coral e azul, luminárias de palha e coqueiros ao lado' },
+	varandaAzul: { src: varandaAzul, alt: 'Varanda dos quartos com paredes amarela, azul e coral sob o sol, com vista para os coqueiros' },
 	aerea: { src: aerea, alt: 'Vista aérea da pousada, com a fachada colorida, coqueiros e o estacionamento coberto' },
 	fachada: { src: fachada, alt: 'Varandas da pousada pintadas de amarelo, azul, verde e coral, com a piscina à frente' },
 	praia: { src: praia, alt: 'Praia da Boca do Rio com ondas ao fundo e vegetação na areia', legenda: 'Praia da Boca do Rio' },

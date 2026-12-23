@@ -2,17 +2,12 @@
 
 Site da pousada Toca do Ceará (Regência, Linhares – ES), feito em Astro.
 
-Há duas versões de design, com o mesmo conteúdo, publicadas juntas:
-
-- `/a/`: Horizonte (hotel boutique)
-- `/b/`: Fachada (surfhouse colorida)
-
 ## Onde mexer
 
 - Textos, contatos, nota do Booking, serviços e perguntas: `src/data/site.ts`
 - Fotos e legendas: `src/data/fotos.ts` (arquivos em `src/assets/fotos/`)
-- Páginas de cada versão: `src/pages/a/` e `src/pages/b/`
-- Estilo de cada versão: `src/styles/a.css` e `src/styles/b.css`
+- Páginas: `src/pages/`
+- Cores e letras: `src/styles/global.css`
 
 `acomodacoes` e `o-que-fazer` estão vazias de propósito, à espera de conteúdo.
 
@@ -28,11 +23,9 @@ A cada envio, `.github/workflows/deploy.yml` publica o site em
 
 Para usar domínio próprio, troque `site` e `base` em `astro.config.mjs` pelo domínio e por `/`.
 
-## Se um dia ficar só uma versão
+## Antes de divulgar
 
-1. Mover as páginas da versão escolhida para `src/pages/` e ajustar `rota()` em `src/data/site.ts`.
-2. Apagar a outra versão (páginas, layout, estilo, componentes) e a página de escolha.
-3. Retirar o `noindex` de `src/components/comum/Cabeca.astro`.
+Retire o `noindex` de `src/components/Cabeca.astro` para o site aparecer no Google.
 
 ## Comandos
 

@@ -1,6 +1,4 @@
-// Conteúdo do site. As duas versões de design leem os textos daqui.
-
-export type Versao = 'a' | 'b';
+// Conteúdo do site: textos, contatos e perguntas.
 
 export const site = {
 	nome: 'Toca do Ceará',
@@ -25,8 +23,8 @@ export const whatsapp = `https://api.whatsapp.com/send?phone=${site.whatsappNume
 /** Raiz do site, sempre com barra no fim. No GitHub Pages inclui o nome do repositório. */
 export const raiz = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-/** Monta o endereço de uma página dentro da versão. */
-export const rota = (v: Versao, pagina = '') => `${raiz}${v}/${pagina ? pagina + '/' : ''}`;
+/** Monta o endereço de uma página do site. */
+export const rota = (pagina = '') => `${raiz}${pagina ? pagina + '/' : ''}`;
 
 export const menu = [
 	{ nome: 'Quem Somos', pagina: 'quem-somos' },

@@ -1,8 +1,8 @@
 ---
-import '../styles/b.css';
+import '../styles/global.css';
 import { Font, Image } from 'astro:assets';
 import logo from '../assets/marca/logo.png';
-import Cabeca from '../components/comum/Cabeca.astro';
+import Cabeca from '../components/Cabeca.astro';
 import { menu, rota, site, whatsapp } from '../data/site';
 
 interface Props {
@@ -23,13 +23,13 @@ const aqui = Astro.url.pathname.replace(/\/?$/, '/');
 	<body>
 		<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 		<header class="topo">
-			<a class="marca" href={rota('b')}>
+			<a class="marca" href={rota()}>
 				<Image src={logo} alt="Toca do Ceará, página inicial" width={151} height={211} loading="eager" />
 			</a>
 			<button class="abrir-menu" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button>
 			<nav id="menu" aria-label="Principal">
 				{menu.map((m) => (
-					<a href={rota('b', m.pagina)} aria-current={aqui === rota('b', m.pagina) ? 'page' : undefined} class:list={{ destaque: m.pagina === 'reservas' }}>{m.nome}</a>
+					<a href={rota(m.pagina)} aria-current={aqui === rota(m.pagina) ? 'page' : undefined} class:list={{ destaque: m.pagina === 'reservas' }}>{m.nome}</a>
 				))}
 			</nav>
 		</header>
@@ -44,13 +44,13 @@ const aqui = Astro.url.pathname.replace(/\/?$/, '/');
 					<p>{site.endereco}</p>
 				</address>
 				<nav aria-label="Rodapé">
-					{menu.map((m) => <a href={rota('b', m.pagina)}>{m.nome}</a>)}
+					{menu.map((m) => <a href={rota(m.pagina)}>{m.nome}</a>)}
 				</nav>
 				<nav aria-label="Contato">
 					<a href={whatsapp} target="_blank" rel="noopener">WhatsApp</a>
 					<a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
 					<a href={site.booking} target="_blank" rel="noopener">Booking</a>
-					<a href={rota('b', 'politica-de-privacidade')}>Política de Privacidade</a>
+					<a href={rota('politica-de-privacidade')}>Política de Privacidade</a>
 				</nav>
 			</div>
 			<p class="direitos">© {new Date().getFullYear()} Toca do Ceará</p>

@@ -1,8 +1,8 @@
 ---
 import { getImage } from 'astro:assets';
-import onda from '../../assets/marca/onda.png';
-import { fotos } from '../../data/fotos';
-import { raiz, site } from '../../data/site';
+import onda from '../assets/marca/onda.png';
+import { fotos } from '../data/fotos';
+import { raiz, site } from '../data/site';
 
 interface Props {
 	titulo?: string;
@@ -12,7 +12,7 @@ const { titulo, descricao = site.descricao } = Astro.props;
 const completo = titulo
 	? `${titulo} | ${site.nome}, Regência – ES`
 	: `${site.nome} | Pousada e surfhouse em Regência, Linhares – ES`;
-const social = await getImage({ src: fotos.fachada.src, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const social = await getImage({ src: fotos.rede.src, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const url = new URL(Astro.url.pathname, Astro.site);
 const dados = {
 	'@context': 'https://schema.org',
@@ -38,7 +38,7 @@ const dados = {
 <link rel="icon" type="image/png" href={onda.src} />
 <title>{completo}</title>
 <meta name="description" content={descricao} />
-{/* Em avaliação: retire esta linha quando a versão escolhida for para o ar. */}
+{/* Esconde o site do Google. Retire esta linha quando ele for para o ar. */}
 <meta name="robots" content="noindex" />
 <link rel="canonical" href={url} />
 <meta property="og:type" content="website" />

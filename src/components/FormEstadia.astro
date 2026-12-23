@@ -1,6 +1,6 @@
 ---
 // Barra de datas: monta a mensagem e abre o WhatsApp da pousada.
-import { site } from '../../data/site';
+import { site } from '../data/site';
 ---
 
 <form class="estadia" data-whatsapp action="https://api.whatsapp.com/send" method="get" target="_blank" rel="noopener">
@@ -13,5 +13,5 @@ import { site } from '../../data/site';
 	<button class="botao" type="submit">Consultar no WhatsApp</button>
 </form>
 <script>
-	import '../../scripts/whatsapp';
+	import '../scripts/whatsapp';
 </script>

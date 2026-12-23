@@ -19,10 +19,6 @@ export default defineConfig({
 	integrations: [sitemap()],
 	devToolbar: { enabled: false },
 	fonts: [
-		// Versão A
-		{ provider, subsets, name: 'Marcellus', cssVariable: '--fonte-marcellus', weights: [400], styles: ['normal'], fallbacks: ['serif'] },
-		{ provider, subsets, name: 'Albert Sans', cssVariable: '--fonte-albert', weights: ['400 600'], styles: ['normal'], fallbacks: ['sans-serif'] },
-		// Versão B
 		{ provider, subsets, name: 'Londrina Solid', cssVariable: '--fonte-londrina', weights: [400, 900], styles: ['normal'], fallbacks: ['sans-serif'] },
 		{ provider, subsets, name: 'Figtree', cssVariable: '--fonte-figtree', weights: ['400 700'], styles: ['normal'], fallbacks: ['sans-serif'] },
 	],
