@@ -66,3 +66,37 @@ export const perguntas = [
 	{ p: 'O café da manhã está incluso na diária?', r: 'Sim, todas as nossas diárias incluem um café da manhã completo e variado, garantindo uma refeição deliciosa para começar o dia.' },
 	{ p: 'Como posso fazer uma reserva?', r: 'Você pode fazer sua reserva entrando em contato conosco pelo site, telefone ou WhatsApp. Recomendamos reservar com antecedência para garantir disponibilidade.' },
 ];
+
+// Página "O que Fazer". Fontes, consultadas em 23/12/2026: portal Turismo Linhares, ICMBio,
+// Cadastro Nacional de Museus (Ibram) e A Gazeta. `busca` é o que abre no Google Maps.
+export const passeiosIntro =
+	'Regência fica onde o Rio Doce encontra o mar. Estes são quatro lugares para conhecer durante a sua estadia.';
+
+export const passeios = [
+	{
+		nome: 'Praia de Regência',
+		texto: 'As ondas fortes fazem desta praia um dos destinos de surfe mais procurados do Espírito Santo. Também é um bom lugar para caminhar na areia e pescar. Confira as condições do mar antes de entrar na água.',
+		local: 'Litoral de Regência, perto da Reserva de Comboios, Linhares – ES',
+		busca: 'Praia de Regência, Linhares - ES',
+	},
+	{
+		nome: 'Foz do Rio Doce',
+		texto: 'É o encontro do rio com o mar. Nos passeios de barco com pescadores da vila, dá para ver os manguezais e as pequenas ilhas do rio, algumas com plantações de cacau.',
+		local: 'Foz do Rio Doce, vila de Regência, Linhares – ES',
+		busca: 'Foz do Rio Doce, Regência, Linhares - ES',
+	},
+	{
+		nome: 'Reserva de Comboios e Projeto Tamar',
+		texto: 'A reserva protege 833 hectares de restinga e praia onde as tartarugas marinhas desovam, entre elas a tartaruga-gigante. No Centro de Visitantes, você conhece o trabalho de conservação. Confirme o horário antes de ir.',
+		local: 'Reserva Biológica de Comboios, a cerca de 7 km da vila de Regência, Linhares – ES',
+		busca: 'Reserva Biológica de Comboios, Linhares - ES',
+	},
+	{
+		nome: 'Museu Histórico e antigo farol',
+		texto: 'O museu conta a história da vila, do congo e de Caboclo Bernardo, o pescador que salvou marinheiros de um naufrágio na foz do rio em 1887. Na frente dele fica a cúpula do antigo farol, símbolo de Regência. Confirme o horário antes de ir.',
+		local: 'Rua Espírito Santo, s/n, vila de Regência, Linhares – ES',
+		busca: 'Museu Histórico de Regência, Linhares - ES',
+	},
+];
+
+export const mapaLink = (busca: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(busca)}`;

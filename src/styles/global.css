@@ -73,16 +73,19 @@ img { max-width: 100%; }
 .azul { background: var(--azul); color: #fff; } .parede { background: var(--parede); }
 
 /* Formulários */
-.campo { display: grid; gap: 0.3rem; min-width: 0; }
+.campo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; min-width: 0; }
 .campo span { font-size: 0.95rem; font-weight: 600; }
 .campo input, .campo textarea { width: 100%; min-width: 0; font: 500 1.0625rem/1.4 var(--texto); color: var(--tinta); background: #fff; border: 2px solid var(--tinta); border-radius: 0; padding: 0.6rem 0.75rem; min-height: 50px; }
+/* No iPhone, o campo de data nativo ignora a largura da coluna e encosta no vizinho. */
+.campo input[type='date'] { -webkit-appearance: none; appearance: none; display: block; max-width: 100%; height: 50px; text-align: left; }
+.campo input::-webkit-date-and-time-value { text-align: left; margin: 0; }
 .campo input:focus, .campo textarea:focus { outline: 3px solid var(--violeta); outline-offset: 0; }
 .estadia { display: grid; grid-template-columns: 1.25fr 1.25fr 0.7fr 0.7fr auto; gap: 0.9rem; align-items: end; }
-.orcamento { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.orcamento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
 .orcamento .inteiro { grid-column: 1 / -1; }
 .envio { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
-@media (max-width: 1180px) { .estadia { grid-template-columns: 1fr 1fr; } .estadia .botao { grid-column: 1 / -1; } }
-@media (max-width: 520px) { .orcamento { grid-template-columns: 1fr; } }
+@media (max-width: 1180px) { .estadia { grid-template-columns: repeat(2, minmax(0, 1fr)); } .estadia .botao { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .orcamento { grid-template-columns: minmax(0, 1fr); } }
 
 /* Perguntas e mapa */
 .perguntas { border-top: 3px solid var(--tinta); }

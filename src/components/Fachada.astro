@@ -46,12 +46,13 @@ const andares = [servicos.slice(0, 5), servicos.slice(5, 10)];
 	.varanda { position: relative; margin-top: -34px; }
 	.andar + .andar { border-top: 26px solid var(--parede); }
 	@media (max-width: 900px) {
-		ul { grid-template-columns: 1fr 1fr; }
+		ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 		.vao { min-height: 260px; }
 		li:last-child:nth-child(odd) .vao { min-height: 170px; }
 	}
-	@media (max-width: 420px) { p { font-size: 0.95rem; padding: 0.7rem 0.6rem 3rem; line-height: 1.38; } }
+	@media (max-width: 360px) { h3 { font-size: 1.3rem; } }
+	@media (max-width: 420px) { p { font-size: 0.95rem; padding: 0.7rem 0.6rem 3rem; line-height: 1.38; hyphens: auto; overflow-wrap: anywhere; } }
 </style>
 
 <script>

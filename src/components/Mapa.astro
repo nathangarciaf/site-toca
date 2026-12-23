@@ -1,6 +1,11 @@
 ---
 import { site } from '../data/site';
-const q = encodeURIComponent(site.mapaBusca);
+interface Props {
+	busca?: string;
+	titulo?: string;
+}
+const { busca = site.mapaBusca, titulo = 'Pousada Toca do Ceará, em Regência' } = Astro.props;
+const q = encodeURIComponent(busca);
 ---
 
-<iframe class="mapa" title="Mapa: Pousada Toca do Ceará, em Regência" src={`https://www.google.com/maps?q=${q}&hl=pt-BR&z=15&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<iframe class="mapa" title={`Mapa: ${titulo}`} src={`https://www.google.com/maps?q=${q}&hl=pt-BR&z=15&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>

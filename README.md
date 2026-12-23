@@ -4,12 +4,12 @@ Site da pousada Toca do Ceará (Regência, Linhares – ES), feito em Astro.
 
 ## Onde mexer
 
-- Textos, contatos, nota do Booking, serviços e perguntas: `src/data/site.ts`
+- Textos, contatos, nota do Booking, serviços, passeios e perguntas: `src/data/site.ts`
 - Fotos e legendas: `src/data/fotos.ts` (arquivos em `src/assets/fotos/`)
 - Páginas: `src/pages/`
 - Cores e letras: `src/styles/global.css`
 
-`acomodacoes` e `o-que-fazer` estão vazias de propósito, à espera de conteúdo.
+`acomodacoes` está vazia de propósito, à espera de conteúdo.
 
 ## Publicar no GitHub Pages
 

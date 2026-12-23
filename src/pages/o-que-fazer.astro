@@ -1,12 +1,53 @@
 ---
-// Página mantida vazia de propósito, até o conteúdo chegar.
+import { Image } from 'astro:assets';
+import Mapa from '../components/Mapa.astro';
+import { fotos } from '../data/fotos';
+import { mapaLink, passeios, passeiosIntro } from '../data/site';
 import Layout from '../layouts/Base.astro';
+
+// Na mesma ordem de `passeios`. Sem foto própria do lugar, entra o mapa.
+const visual = [
+	{ foto: fotos.surf3, cor: 'amarelo', pos: '50% 50%' },
+	{ foto: fotos.barco, cor: 'azul', pos: '50% 60%' },
+	{ foto: fotos.tartarugas, cor: 'verde', pos: '50% 96%' },
+	{ foto: undefined, cor: 'parede', pos: '' },
+];
 ---
 
-<Layout titulo="O que Fazer">
-	<div class="titulo-pagina vazia coral"><h1>O que Fazer</h1><p>Em breve.</p></div>
+<Layout titulo="O que Fazer" descricao="Quatro passeios em Regência, Linhares: a praia, a foz do Rio Doce, a Reserva de Comboios com o Projeto Tamar e o Museu Histórico com o antigo farol.">
+	<div class="titulo-pagina coral"><h1>O que Fazer</h1><p>{passeiosIntro}</p></div>
+	{passeios.map((p, i) => {
+		const { foto, cor, pos } = visual[i];
+		return (
+			<section class="lugar">
+				<div class="visual">
+					{foto
+						? <Image src={foto.src} alt={foto.alt} widths={[480, 777, 1200]} sizes="(max-width: 860px) 100vw, 50vw" loading={i === 0 ? 'eager' : 'lazy'} style={`object-position:${pos}`} />
+						: <Mapa busca={p.busca} titulo={p.nome} />}
+				</div>
+				<div class:list={['texto', cor]}>
+					<h2>{p.nome}</h2>
+					<p>{p.texto}</p>
+					<p class="local"><strong>Onde fica</strong>{p.local}</p>
+					<a class="link" href={mapaLink(p.busca)} target="_blank" rel="noopener" aria-label={`Ver no mapa: ${p.nome}`}>Ver no mapa</a>
+				</div>
+			</section>
+		);
+	})}
 </Layout>
 
 <style>
-	.vazia { min-height: 62svh; }
+	.lugar { display: grid; grid-template-columns: 1fr 1fr; }
+	.lugar:nth-of-type(even) .visual { order: 2; }
+	.visual { position: relative; min-height: clamp(340px, 42vw, 620px); }
+	.visual img, .visual :global(.mapa) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+	.texto { padding: clamp(2rem, 5vw, 5rem) var(--lado); display: grid; align-content: center; justify-items: start; gap: 1.3rem; }
+	.texto h2 { font-size: clamp(2.4rem, 4.6vw, 4.25rem); }
+	.texto p { max-width: 34rem; font-size: 1.15rem; }
+	.local strong { display: block; }
+	@media (max-width: 860px) {
+		.lugar { grid-template-columns: 1fr; }
+		.lugar:nth-of-type(even) .visual { order: 0; }
+		.visual { min-height: 0; aspect-ratio: 4 / 3; }
+	}
 </style>
